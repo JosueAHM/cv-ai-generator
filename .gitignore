@@ -1,0 +1,34 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# SQLite databases
+*.sqlite
+*.sqlite*
+backend/database/*.sqlite*
+
+# Dependencies & build outputs
+node_modules/
+vendor/
+frontend/dist/
+frontend/dist-ssr/
+backend/public/build/
+backend/public/hot
+
+# Uploaded private files & logs
+backend/storage/app/private/*
+!backend/storage/app/private/.gitignore
+*.log
+backend/storage/logs/*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?
+*.local

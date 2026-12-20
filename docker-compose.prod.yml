@@ -1,0 +1,51 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jobfit-backend-prod
+    restart: always
+    environment:
+      - APP_NAME=${APP_NAME:-JobFit-AI}
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_URL=http://localhost:8000
+      - FRONTEND_URL=http://localhost
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/var/www/html/database/database.sqlite
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+    env_file:
+      - path: .env
+        required: false
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - backend_storage:/var/www/html/storage
+      - backend_db:/var/www/html/database
+    networks:
+      - jobfit-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+      args:
+        - VITE_API_BASE_URL=/api/v1
+    container_name: jobfit-frontend-prod
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - jobfit-network
+
+volumes:
+  backend_storage:
+  backend_db:
+
+networks:
+  jobfit-network:
+    driver: bridge
